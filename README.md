@@ -8,6 +8,15 @@ answers and can send sections back, and an **Approver** sanctions or rejects.
 The backend is mocked: a local SQLite database (drift) behind repository interfaces, so a real API can
 replace it without touching the UI.
 
+**Stack:** Flutter · Dart · flutter_bloc · go_router · get_it · drift (SQLite) · Sarvam speech-to-text and
+text-to-speech · local notifications
+
+## Download
+
+Grab `app-arm64-v8a-release.apk` from the [latest release](https://github.com/parthjrana01/dummy_loan_app/releases/latest)
+and open it on an Android phone (allow installs from this source when asked). Voice answers need a
+[Sarvam AI](https://www.sarvam.ai) API key, entered in the app; everything else works without one.
+
 ---
 
 ## Product decisions and why
