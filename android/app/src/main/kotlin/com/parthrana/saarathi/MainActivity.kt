@@ -1,4 +1,4 @@
-package com.example.saarathi_task_app
+package com.parthrana.saarathi
 
 import io.flutter.embedding.android.FlutterActivity
 

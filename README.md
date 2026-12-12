@@ -13,15 +13,19 @@ text-to-speech · local notifications
 
 ## Download
 
-Grab `app-arm64-v8a-release.apk` from the [latest release](https://github.com/parthjrana01/dummy_loan_app/releases/latest)
-and open it on an Android phone (allow installs from this source when asked). Voice answers need a
+From the [latest release](https://github.com/parthjrana01/saarathi-voice-loan/releases/latest), download
+`app-arm64-v8a-release.apk` (most phones, smaller) or `app-release.apk` (universal, works on any Android
+phone), and open it on the phone (allow installs from this source when asked). Voice answers need a
 [Sarvam AI](https://www.sarvam.ai) API key, entered in the app; everything else works without one.
 
 ---
 
-## Screens
+## Design
 
-Design mockups of the main flow (sample data).
+The product was planned before any code: a product spec (flow, statuses, every question and why it's
+asked), a technical design (architecture, data model, transition rules, voice pipeline), and these screen
+prototypes for the main flow. The app was then built from them, phase by phase, and tuned on a real
+phone, so small details in the built app differ from the prototypes.
 
 | Choose a role | Mobile + OTP | Profile setup | Home |
 | --- | --- | --- | --- |
@@ -114,10 +118,15 @@ debugging (emulator microphones are unreliable for voice).
 
 ```sh
 flutter pub get
-flutter gen-l10n
-dart run build_runner build        # drift code generation
-flutter run                        # or: flutter build apk --debug
-adb install -r build/app/outputs/flutter-apk/app-debug.apk
+flutter run                        # or: flutter build apk --release
+```
+
+Generated code (translations and the drift database) is committed. Regenerate it only after changing
+the ARB files or the database tables:
+
+```sh
+flutter gen-l10n                   # after editing lib/core/l10n/*.arb
+dart run build_runner build        # after editing lib/core/db/tables.dart
 ```
 
 ### Demo path

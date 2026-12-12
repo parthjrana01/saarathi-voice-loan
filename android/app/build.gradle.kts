@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.saarathi_task_app"
+    namespace = "com.parthrana.saarathi"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -17,7 +17,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.saarathi_task_app"
+        applicationId = "com.parthrana.saarathi"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
