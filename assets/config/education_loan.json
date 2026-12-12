@@ -1,0 +1,374 @@
+{
+  "loanType": "education",
+  "version": 1,
+  "destination": { "icon": "college", "label": { "en": "your college", "hi": "आपका कॉलेज" } },
+  "sections": [
+    {
+      "id": "about_you",
+      "order": 1,
+      "kind": "questions",
+      "title": { "en": "About you", "hi": "आपके बारे में" },
+      "whyWeAsk": {
+        "en": "To confirm your identity and match it with your PAN.",
+        "hi": "आपकी पहचान पक्की करने और उसे आपके पैन से मिलाने के लिए।"
+      },
+      "estimatedMinutes": 2,
+      "questions": [
+        {
+          "id": "full_name",
+          "order": 1,
+          "label": {
+            "en": "What is your full name, as written on your PAN card?",
+            "hi": "आपका पूरा नाम क्या है, जैसा आपके पैन कार्ड पर लिखा है?"
+          },
+          "shortLabel": { "en": "Full name", "hi": "पूरा नाम" },
+          "answeredBy": "student",
+          "inputType": "voice",
+          "voiceMode": "translit",
+          "required": true,
+          "validation": { "minLength": 2, "maxLength": 80 }
+        },
+        {
+          "id": "dob",
+          "order": 2,
+          "label": { "en": "What is your date of birth?", "hi": "आपकी जन्म तिथि क्या है?" },
+          "shortLabel": { "en": "Date of birth", "hi": "जन्म तिथि" },
+          "answeredBy": "student",
+          "inputType": "picker",
+          "pickerType": "date",
+          "required": true,
+          "validation": { "yearsFrom": -60, "yearsTo": -15 }
+        },
+        {
+          "id": "gender",
+          "order": 3,
+          "label": { "en": "What is your gender?", "hi": "आपका लिंग क्या है?" },
+          "shortLabel": { "en": "Gender", "hi": "लिंग" },
+          "answeredBy": "student",
+          "inputType": "chips",
+          "options": [
+            { "value": "male", "label": { "en": "Male", "hi": "पुरुष" } },
+            { "value": "female", "label": { "en": "Female", "hi": "महिला" } },
+            { "value": "other", "label": { "en": "Other", "hi": "अन्य" } }
+          ],
+          "required": true
+        },
+        {
+          "id": "home_address",
+          "hint": { "en": "e.g. 12, Shanti Nagar, Udhna, Surat 394210", "hi": "जैसे: 12, शांति नगर, उधना, सूरत 394210" },
+          "order": 4,
+          "label": { "en": "What is your current home address?", "hi": "आपका वर्तमान घर का पता क्या है?" },
+          "shortLabel": { "en": "Address", "hi": "पता" },
+          "answeredBy": "student",
+          "inputType": "voice",
+          "voiceMode": "translate",
+          "required": true,
+          "validation": { "minLength": 10, "maxLength": 200 }
+        }
+      ]
+    },
+    {
+      "id": "course",
+      "order": 2,
+      "kind": "questions",
+      "title": { "en": "Your course", "hi": "आपका कोर्स" },
+      "whyWeAsk": {
+        "en": "The loan is paid to your college, so we need its details.",
+        "hi": "लोन आपके कॉलेज को दिया जाता है, इसलिए हमें उसकी जानकारी चाहिए।"
+      },
+      "estimatedMinutes": 3,
+      "questions": [
+        {
+          "id": "course_level",
+          "order": 1,
+          "label": { "en": "What level is your course?", "hi": "आपका कोर्स किस स्तर का है?" },
+          "shortLabel": { "en": "Course level", "hi": "कोर्स का स्तर" },
+          "answeredBy": "student",
+          "inputType": "chips",
+          "options": [
+            { "value": "ug", "label": { "en": "Undergraduate (UG)", "hi": "स्नातक (UG)" } },
+            { "value": "pg", "label": { "en": "Postgraduate (PG)", "hi": "स्नातकोत्तर (PG)" } },
+            { "value": "diploma", "label": { "en": "Diploma", "hi": "डिप्लोमा" } }
+          ],
+          "required": true
+        },
+        {
+          "id": "course_name",
+          "hint": { "en": "e.g. B.Tech Computer Science, MBA, MBBS, B.Sc Nursing", "hi": "जैसे: बी.टेक कंप्यूटर साइंस, एमबीए, एमबीबीएस, बी.एससी नर्सिंग" },
+          "order": 2,
+          "label": { "en": "What is the name of your course?", "hi": "आपके कोर्स का नाम क्या है?" },
+          "shortLabel": { "en": "Course", "hi": "कोर्स" },
+          "answeredBy": "student",
+          "inputType": "voice",
+          "voiceMode": "translate",
+          "required": true,
+          "validation": { "minLength": 2, "maxLength": 120 }
+        },
+        {
+          "id": "college_name",
+          "hint": { "en": "e.g. IIT Bombay, Delhi University, University of Toronto", "hi": "जैसे: आईआईटी बॉम्बे, दिल्ली यूनिवर्सिटी, यूनिवर्सिटी ऑफ़ टोरंटो" },
+          "order": 3,
+          "label": {
+            "en": "What is the name of your college or university?",
+            "hi": "आपके कॉलेज या यूनिवर्सिटी का नाम क्या है?"
+          },
+          "shortLabel": { "en": "College", "hi": "कॉलेज" },
+          "answeredBy": "student",
+          "inputType": "voice",
+          "voiceMode": "translate",
+          "required": true,
+          "validation": { "minLength": 2, "maxLength": 120 }
+        },
+        {
+          "id": "study_location",
+          "order": 4,
+          "label": { "en": "Will you study in India or abroad?", "hi": "आप भारत में पढ़ेंगे या विदेश में?" },
+          "shortLabel": { "en": "Studying in", "hi": "पढ़ाई कहाँ" },
+          "answeredBy": "student",
+          "inputType": "chips",
+          "options": [
+            { "value": "india", "label": { "en": "In India", "hi": "भारत में" } },
+            { "value": "abroad", "label": { "en": "Abroad", "hi": "विदेश में" } }
+          ],
+          "required": true
+        },
+        {
+          "id": "course_start",
+          "order": 5,
+          "label": { "en": "When does your course start?", "hi": "आपका कोर्स कब शुरू होगा?" },
+          "shortLabel": { "en": "Starts", "hi": "शुरुआत" },
+          "answeredBy": "student",
+          "inputType": "picker",
+          "pickerType": "month",
+          "required": true,
+          "validation": { "yearsFrom": -1, "yearsTo": 3 }
+        },
+        {
+          "id": "admission_status",
+          "order": 6,
+          "label": { "en": "What is your admission status?", "hi": "आपके एडमिशन की स्थिति क्या है?" },
+          "shortLabel": { "en": "Admission", "hi": "एडमिशन" },
+          "answeredBy": "student",
+          "inputType": "chips",
+          "options": [
+            { "value": "confirmed", "label": { "en": "Confirmed", "hi": "पक्का हो गया" } },
+            { "value": "awaiting", "label": { "en": "Awaiting result", "hi": "नतीजे का इंतज़ार" } }
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "loan_needs",
+      "order": 3,
+      "kind": "questions",
+      "title": { "en": "Loan needs", "hi": "लोन की ज़रूरत" },
+      "whyWeAsk": {
+        "en": "So we lend what the course actually costs, not more.",
+        "hi": "ताकि हम उतना ही लोन दें जितना कोर्स में सच में लगता है, उससे ज़्यादा नहीं।"
+      },
+      "estimatedMinutes": 1,
+      "questions": [
+        {
+          "id": "course_fee",
+          "hint": { "en": "For the whole course, all years together", "hi": "पूरे कोर्स की, सभी सालों को मिलाकर" },
+          "order": 1,
+          "label": { "en": "What is the total fee for the course?", "hi": "कोर्स की कुल फ़ीस कितनी है?" },
+          "shortLabel": { "en": "Course fee", "hi": "कोर्स फ़ीस" },
+          "answeredBy": "student",
+          "inputType": "keypad",
+          "required": true,
+          "validation": { "format": "inr", "min": 1000, "max": 50000000 }
+        },
+        {
+          "id": "living_expenses",
+          "enabled": false,
+          "order": 2,
+          "label": { "en": "How much will living and other costs be?", "hi": "रहने और बाकी खर्च कितने होंगे?" },
+          "shortLabel": { "en": "Living costs", "hi": "रहने का खर्च" },
+          "answeredBy": "student",
+          "inputType": "keypad",
+          "required": false,
+          "validation": { "format": "inr", "min": 0, "max": 20000000 }
+        },
+        {
+          "id": "own_contribution",
+          "enabled": false,
+          "order": 3,
+          "label": {
+            "en": "How much will scholarships or your family cover?",
+            "hi": "स्कॉलरशिप या आपका परिवार कितना देगा?"
+          },
+          "shortLabel": { "en": "Scholarship / own", "hi": "स्कॉलरशिप / अपना" },
+          "answeredBy": "student",
+          "inputType": "keypad",
+          "required": false,
+          "validation": { "format": "inr", "min": 0, "max": 50000000 }
+        },
+        {
+          "id": "loan_amount",
+          "hint": { "en": "The amount you want to borrow, e.g. ₹ 8,00,000", "hi": "जितनी रकम उधार चाहिए, जैसे ₹ 8,00,000" },
+          "order": 4,
+          "label": { "en": "How much loan do you need?", "hi": "आपको कितना लोन चाहिए?" },
+          "shortLabel": { "en": "Loan needed", "hi": "ज़रूरी लोन" },
+          "answeredBy": "student",
+          "inputType": "keypad",
+          "required": true,
+          "validation": { "format": "inr", "min": 10000, "max": 20000000 }
+        },
+        {
+          "id": "career_plan",
+          "enabled": false,
+          "order": 5,
+          "label": { "en": "What do you plan to do after the course?", "hi": "कोर्स के बाद आपकी क्या योजना है?" },
+          "shortLabel": { "en": "Plan after course", "hi": "कोर्स के बाद की योजना" },
+          "answeredBy": "student",
+          "inputType": "voice",
+          "voiceMode": "translate",
+          "required": false,
+          "validation": { "minLength": 2, "maxLength": 300 }
+        }
+      ]
+    },
+    {
+      "id": "co_borrower",
+      "order": 4,
+      "kind": "questions",
+      "title": { "en": "Co-borrower (parent)", "hi": "सह-उधारकर्ता (माता-पिता)" },
+      "whyWeAsk": {
+        "en": "A parent shares repayment, so their income decides how much you can borrow.",
+        "hi": "माता-पिता भी लोन चुकाते हैं, इसलिए उनकी आय तय करती है कि आप कितना उधार ले सकते हैं।"
+      },
+      "estimatedMinutes": 3,
+      "questions": [
+        {
+          "id": "relationship",
+          "order": 1,
+          "label": { "en": "How is your co-borrower related to you?", "hi": "सह-उधारकर्ता आपके क्या लगते हैं?" },
+          "shortLabel": { "en": "Relationship", "hi": "रिश्ता" },
+          "answeredBy": "student",
+          "inputType": "chips",
+          "options": [
+            { "value": "father", "label": { "en": "Father", "hi": "पिता" } },
+            { "value": "mother", "label": { "en": "Mother", "hi": "माता" } },
+            { "value": "guardian", "label": { "en": "Guardian", "hi": "अभिभावक" } }
+          ],
+          "required": true
+        },
+        {
+          "id": "coborrower_name",
+          "hint": { "en": "As written on your PAN card", "hi": "जैसा आपके पैन कार्ड पर लिखा है" },
+          "order": 2,
+          "label": { "en": "What is your full name?", "hi": "आपका पूरा नाम क्या है?" },
+          "shortLabel": { "en": "Co-borrower name", "hi": "सह-उधारकर्ता का नाम" },
+          "answeredBy": "parent",
+          "inputType": "voice",
+          "voiceMode": "translit",
+          "required": true,
+          "validation": { "minLength": 2, "maxLength": 80 }
+        },
+        {
+          "id": "coborrower_mobile",
+          "order": 3,
+          "label": { "en": "What is your mobile number?", "hi": "आपका मोबाइल नंबर क्या है?" },
+          "shortLabel": { "en": "Mobile", "hi": "मोबाइल" },
+          "answeredBy": "parent",
+          "inputType": "keypad",
+          "required": true,
+          "validation": { "format": "mobile" }
+        },
+        {
+          "id": "occupation",
+          "order": 4,
+          "label": { "en": "What do you do for work?", "hi": "आप क्या काम करते हैं?" },
+          "shortLabel": { "en": "Occupation", "hi": "पेशा" },
+          "answeredBy": "parent",
+          "inputType": "chips",
+          "options": [
+            { "value": "salaried", "label": { "en": "Salaried", "hi": "नौकरी (वेतन)" } },
+            { "value": "self_employed", "label": { "en": "Self-employed", "hi": "स्व-रोज़गार" } },
+            { "value": "business", "label": { "en": "Business", "hi": "व्यापार" } },
+            { "value": "retired", "label": { "en": "Retired", "hi": "सेवानिवृत्त" } }
+          ],
+          "required": true
+        },
+        {
+          "id": "employer_name",
+          "hint": { "en": "e.g. Reliance Industries, Sharma Kirana Store", "hi": "जैसे: रिलायंस इंडस्ट्रीज़, शर्मा किराना स्टोर" },
+          "order": 5,
+          "label": {
+            "en": "Where do you work, or what is your business called?",
+            "hi": "आप कहाँ काम करते हैं, या आपके व्यापार का नाम क्या है?"
+          },
+          "shortLabel": { "en": "Employer / business", "hi": "नियोक्ता / व्यापार" },
+          "answeredBy": "parent",
+          "inputType": "voice",
+          "voiceMode": "translate",
+          "required": true,
+          "validation": { "minLength": 2, "maxLength": 120 }
+        },
+        {
+          "id": "monthly_income",
+          "hint": { "en": "What you earn in a month, after tax", "hi": "हर महीने की कमाई, टैक्स कटने के बाद" },
+          "order": 6,
+          "label": { "en": "What is your monthly income?", "hi": "आपकी मासिक आय कितनी है?" },
+          "shortLabel": { "en": "Monthly income", "hi": "मासिक आय" },
+          "answeredBy": "parent",
+          "inputType": "keypad",
+          "required": true,
+          "validation": { "format": "inr", "min": 1000, "max": 10000000 }
+        },
+        {
+          "id": "existing_emis",
+          "order": 7,
+          "label": { "en": "Do you pay any loan EMIs right now?", "hi": "क्या आप अभी किसी लोन की EMI भरते हैं?" },
+          "shortLabel": { "en": "Existing EMIs", "hi": "मौजूदा EMI" },
+          "answeredBy": "parent",
+          "inputType": "chips",
+          "options": [
+            { "value": "yes", "label": { "en": "Yes", "hi": "हाँ" } },
+            { "value": "no", "label": { "en": "No", "hi": "नहीं" } }
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "order": 5,
+      "kind": "documents",
+      "title": { "en": "Documents", "hi": "दस्तावेज़" },
+      "whyWeAsk": {
+        "en": "To complete your KYC and confirm your admission.",
+        "hi": "आपका KYC पूरा करने और आपका एडमिशन पक्का करने के लिए।"
+      },
+      "estimatedMinutes": 1,
+      "documents": [
+        {
+          "type": "pan",
+          "required": true,
+          "reusable": true,
+          "title": { "en": "PAN card", "hi": "पैन कार्ड" },
+          "hint": { "en": "Student · front side", "hi": "छात्र · सामने की तरफ़" },
+          "why": { "en": "Confirms your identity for KYC.", "hi": "KYC के लिए आपकी पहचान पक्की करता है।" }
+        },
+        {
+          "type": "admission_letter",
+          "required": true,
+          "reusable": false,
+          "title": { "en": "Admission or offer letter", "hi": "एडमिशन या ऑफ़र लेटर" },
+          "hint": { "en": "From your college · first page", "hi": "आपके कॉलेज से · पहला पन्ना" },
+          "why": { "en": "Shows the college has accepted you.", "hi": "दिखाता है कि कॉलेज ने आपको दाख़िला दिया है।" }
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "order": 6,
+      "kind": "review",
+      "title": { "en": "Review and submit", "hi": "जाँचें और जमा करें" },
+      "whyWeAsk": { "en": "Check everything once.", "hi": "एक बार सब कुछ जाँच लें।" },
+      "estimatedMinutes": 1
+    }
+  ]
+}
