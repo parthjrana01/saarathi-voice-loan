@@ -129,7 +129,6 @@ class _MobileField extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: TextField(
-              autofocus: true,
               keyboardType: TextInputType.phone,
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,

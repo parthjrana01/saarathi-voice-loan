@@ -241,7 +241,6 @@ class _KeypadFieldState extends State<_KeypadField> {
         TextField(
           controller: _controller,
           enabled: widget.enabled,
-          autofocus: widget.enabled && digits.isEmpty,
           keyboardType: TextInputType.number,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
