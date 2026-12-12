@@ -19,6 +19,24 @@ and open it on an Android phone (allow installs from this source when asked). Vo
 
 ---
 
+## Screens
+
+Design mockups of the main flow (sample data).
+
+| Choose a role | Mobile + OTP | Profile setup | Home |
+| --- | --- | --- | --- |
+| <img src="screenshots/01-role.png" width="200" alt="Choose a role"> | <img src="screenshots/02-login.png" width="200" alt="Mobile + OTP"> | <img src="screenshots/03-setup.png" width="200" alt="Profile setup"> | <img src="screenshots/04-home.png" width="200" alt="Home"> |
+
+| Sections | Speak an answer | Documents | Review & submit |
+| --- | --- | --- | --- |
+| <img src="screenshots/05-overview.png" width="200" alt="Sections"> | <img src="screenshots/06-question.png" width="200" alt="Speak an answer"> | <img src="screenshots/07-documents.png" width="200" alt="Documents"> | <img src="screenshots/08-review.png" width="200" alt="Review & submit"> |
+
+| Evaluator queue | Verifier review | Approver |
+| --- | --- | --- |
+| <img src="screenshots/09-queue.png" width="200" alt="Evaluator queue"> | <img src="screenshots/10-verifier.png" width="200" alt="Verifier review"> | <img src="screenshots/11-approver.png" width="200" alt="Approver"> |
+
+---
+
 ## Product decisions and why
 
 **Why an education loan.** Every application involves two people: a student who is comfortable in
