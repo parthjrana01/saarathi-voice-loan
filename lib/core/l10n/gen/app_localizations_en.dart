@@ -976,4 +976,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectedLabel => 'Selected';
+
+  @override
+  String get splashTagline => 'Your guide to an education loan';
 }

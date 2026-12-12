@@ -7,6 +7,7 @@ import 'core/notifications/application_alerts.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/session/presentation/session_cubit.dart';
+import 'shared/widgets/splash_screen.dart';
 
 class SaarathiApp extends StatefulWidget {
   const SaarathiApp({super.key});
@@ -17,7 +18,12 @@ class SaarathiApp extends StatefulWidget {
 
 /// Also watches the app lifecycle for the draft nudge: scheduled when the
 /// borrower leaves the app, cancelled when they come back.
+///
+/// The splash sits above the router as an overlay for the first cold-start
+/// frames, so redirects and notification launches run underneath it.
 class _SaarathiAppState extends State<SaarathiApp> with WidgetsBindingObserver {
+  bool _showSplash = true;
+
   @override
   void initState() {
     super.initState();
@@ -61,6 +67,15 @@ class _SaarathiAppState extends State<SaarathiApp> with WidgetsBindingObserver {
             ...GlobalMaterialLocalizations.delegates,
           ],
           routerConfig: sl<AppRouter>().router,
+          builder: (context, child) => Stack(
+            children: [
+              ?child,
+              if (_showSplash)
+                Positioned.fill(
+                  child: SplashScreen(onDone: () => setState(() => _showSplash = false)),
+                ),
+            ],
+          ),
         ),
       ),
     );

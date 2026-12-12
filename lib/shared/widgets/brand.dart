@@ -6,23 +6,27 @@ import '../../core/theme/app_colors.dart';
 
 /// The chariot-wheel logo from the role screen.
 class SaarathiLogo extends StatelessWidget {
-  const SaarathiLogo({super.key, this.size = 40});
+  const SaarathiLogo({super.key, this.size = 40, this.color = AppColors.saffron});
   final double size;
+  final Color color;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
     size: Size.square(size),
-    painter: _WheelPainter(),
+    painter: _WheelPainter(color),
   );
 }
 
 class _WheelPainter extends CustomPainter {
+  _WheelPainter(this.color);
+  final Color color;
+
   @override
   void paint(Canvas canvas, Size size) {
     final s = size.width / 40;
     final c = Offset(20 * s, 20 * s);
     final paint = Paint()
-      ..color = AppColors.saffron
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3 * s;
     canvas.drawCircle(c, 18 * s, paint);
@@ -32,11 +36,11 @@ class _WheelPainter extends CustomPainter {
       final d = Offset(math.cos(a), math.sin(a)) * 16 * s;
       canvas.drawLine(c - d, c + d, paint);
     }
-    canvas.drawCircle(c, 4 * s, Paint()..color = AppColors.saffron);
+    canvas.drawCircle(c, 4 * s, Paint()..color = color);
   }
 
   @override
-  bool shouldRepaint(_WheelPainter oldDelegate) => false;
+  bool shouldRepaint(_WheelPainter oldDelegate) => oldDelegate.color != color;
 }
 
 /// Static "Saarathi" guide face, drawn from the Question screen's SVG.

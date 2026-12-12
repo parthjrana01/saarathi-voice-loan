@@ -978,4 +978,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get selectedLabel => 'चुना गया';
+
+  @override
+  String get splashTagline => 'शिक्षा ऋण की राह में आपका साथी';
 }

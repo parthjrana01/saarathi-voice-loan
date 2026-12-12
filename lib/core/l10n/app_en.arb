@@ -344,5 +344,6 @@
   "myLoans": "My loans",
   "myLoansEmpty": "No loan applications yet.",
   "typedLabel": "Typed",
-  "selectedLabel": "Selected"
+  "selectedLabel": "Selected",
+  "splashTagline": "Your guide to an education loan"
 }

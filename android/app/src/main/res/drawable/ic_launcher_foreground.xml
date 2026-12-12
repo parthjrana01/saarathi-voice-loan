@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground: the chariot wheel from ic_stat_saarathi, scaled
+     from its 24 viewport to 56 units across, inside the 66-unit safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="12"
+        android:pivotY="12"
+        android:scaleX="2.6667"
+        android:scaleY="2.6667"
+        android:translateX="42"
+        android:translateY="42">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M12,1.5A10.5,10.5 0 1,0 12,22.5A10.5,10.5 0 1,0 12,1.5ZM12,4.2A7.8,7.8 0 1,1 12,19.8A7.8,7.8 0 1,1 12,4.2Z" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="1.6"
+            android:strokeLineCap="round"
+            android:pathData="M12,4.5L12,19.5M4.5,12L19.5,12M6.7,6.7L17.3,17.3M17.3,6.7L6.7,17.3" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M12,9.3A2.7,2.7 0 1,0 12,14.7A2.7,2.7 0 1,0 12,9.3Z" />
+    </group>
+</vector>
