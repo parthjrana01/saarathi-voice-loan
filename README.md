@@ -22,10 +22,14 @@ phone), and open it on the phone (allow installs from this source when asked). V
 
 ## Design
 
-The product was planned before any code: a product spec (flow, statuses, every question and why it's
-asked), a technical design (architecture, data model, transition rules, voice pipeline), and these screen
-prototypes for the main flow. The app was then built from them, phase by phase, and tuned on a real
-phone, so small details in the built app differ from the prototypes.
+The product was planned before any code: a product spec ([PRD](docs/PRD.md): flow, statuses, every
+question and why it's asked), a technical design ([LLD](docs/LLD.md): architecture, data model,
+transition rules, voice pipeline), and these screen prototypes for the main flow.
+
+The app was then built with Claude Code from those documents, following the build order in the LLD.
+[CLAUDE.md](CLAUDE.md) holds the rules it worked under: clean architecture, no API key in code,
+`flutter analyze` and a successful build after every block. Each block was then tested and tuned on a
+real phone, so small details in the built app differ from the prototypes.
 
 | Choose a role | Mobile + OTP | Profile setup | Home |
 | --- | --- | --- | --- |
